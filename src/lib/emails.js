@@ -10,6 +10,11 @@ import { Resend } from "resend";
 
 const FROM = process.env.EMAIL_FROM || "Kabare Riders <contact@kabareriders.com>";
 const RECEPTION = process.env.EMAIL_CONTACT || "kylian@kabareriders.com";
+// Les inscriptions "préviens-moi" de la boutique arrivent sur l'adresse de contact.
+const RECEPTION_SHOP =
+  process.env.EMAIL_SHOP ||
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
+  "contact@kabareriders.com";
 const CALENDLY = process.env.NEXT_PUBLIC_CALENDLY_URL || "";
 
 function client() {
@@ -61,6 +66,28 @@ export async function envoyerNotification(d) {
     to: RECEPTION,
     replyTo: d.email || undefined,
     subject: sujet,
+    html,
+  });
+}
+
+/** Alerte interne : un visiteur veut être prévenu du lancement de KABARE SHOP. */
+export async function envoyerAlerteShop(email) {
+  const resend = client();
+  if (!resend) throw new Error("RESEND_API_KEY manquante");
+  if (!email) return null;
+
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:0 auto;padding:8px 16px;color:#2a1c0a;line-height:1.55">
+    <p style="font-size:18px;font-weight:700;margin:0 0 8px">Nouvelle inscription — KABARE SHOP</p>
+    <p style="margin:0 0 12px">Quelqu'un souhaite être prévenu au lancement de la boutique :</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse">${ligne("Email", email)}</table>
+    <p style="margin:22px 0 0;color:#8a7a5e;font-size:13px">Pense à l'ajouter à ta liste de lancement.</p>
+  </div>`;
+
+  return resend.emails.send({
+    from: FROM,
+    to: RECEPTION_SHOP,
+    replyTo: email,
+    subject: `KABARE SHOP — nouvelle inscription : ${email}`,
     html,
   });
 }

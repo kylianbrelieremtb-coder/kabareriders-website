@@ -65,7 +65,10 @@ return (
   </Link>
   </div>
 <p className="mt-3">
-  &copy; {new Date().getFullYear()} Kabare Riders. Tous droits réservés.
+  &copy; {new Date().getFullYear()} SAS KABARE (Kabare Riders). Tous droits réservés.
+  </p>
+<p className="mt-1 text-beige/50">
+  SAS KABARE · SAS au capital de 1 000 € · RCS Avignon 131 310 989 · Saint-Saturnin-lès-Apt (84)
   </p>
   </div>
   </footer>
