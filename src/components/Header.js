@@ -5,11 +5,16 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useShop } from "@/components/ShopOverlay";
 
+const EXPERTISES = [
+  { href: "/services#pistes", label: "Création de pistes" },
+  { href: "/evenements", label: "Événements" },
+  { href: "/services#shows", label: "Shows & initiations" },
+];
+
 const NAV = [
   { href: "/", label: "Accueil" },
+  { type: "dropdown", label: "Expertises", items: EXPERTISES },
   { href: "/realisations", label: "Réalisations" },
-  { href: "/services", label: "Services" },
-  { href: "/evenements", label: "Événements" },
   { href: "/equipe", label: "Équipe" },
   { href: "/contact", label: "Contact" },
 ];
@@ -22,8 +27,13 @@ export default function Header({ logo }) {
   // On masque le header sur l'espace admin
   if (pathname?.startsWith("/admin")) return null;
 
-  // Logo defini dans l'admin, sinon fichier local /images/logo.png, sinon texte
-  const logoSrc = (logo && logo.trim()) || "/images/logo.png";
+  // Logo du header : monogramme KR par defaut. Si l'admin a defini un logo
+  // personnalise (autre que l'ancien badge par defaut), on le respecte.
+  const adminLogo = logo && logo.trim();
+  const logoSrc =
+    adminLogo && adminLogo !== "/images/logo.png"
+      ? adminLogo
+      : "/images/logo-kr.png";
 
   const handleShop = () => {
     setOpen(false);
@@ -52,17 +62,42 @@ export default function Header({ logo }) {
 
         {/* Navigation desktop */}
         <nav className="hidden items-center gap-7 md:flex">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`link-underline text-lg transition-colors hover:text-ocre ${
-                pathname === item.href ? "text-ocre" : "text-beige"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV.map((item) =>
+            item.type === "dropdown" ? (
+              <div key={item.label} className="group relative">
+                <button
+                  type="button"
+                  className="link-underline flex items-center gap-1 text-lg text-beige transition-colors hover:text-ocre"
+                >
+                  {item.label}
+                  <span className="text-xs leading-none">▾</span>
+                </button>
+                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="w-60 rounded-2xl border border-beige/10 bg-marron p-2 shadow-xl">
+                    {item.items.map((sub) => (
+                      <Link
+                        key={sub.label}
+                        href={sub.href}
+                        className="block rounded-xl px-4 py-2.5 text-beige transition-colors hover:bg-ocre"
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`link-underline text-lg transition-colors hover:text-ocre ${
+                  pathname === item.href ? "text-ocre" : "text-beige"
+                }`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
 
           {/* Boutique : ouvre le grand layer "coming soon" */}
           <button
@@ -101,16 +136,34 @@ export default function Header({ logo }) {
       {/* Menu mobile */}
       {open && (
         <nav className="flex flex-col gap-1 border-t border-beige/20 bg-marron px-4 pb-4 md:hidden">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className={`py-3 text-lg ${pathname === item.href ? "text-ocre" : "text-beige"}`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV.map((item) =>
+            item.type === "dropdown" ? (
+              <div key={item.label} className="py-2">
+                <span className="block py-1 text-sm font-semibold uppercase tracking-wider text-ocreclair">
+                  {item.label}
+                </span>
+                {item.items.map((sub) => (
+                  <Link
+                    key={sub.label}
+                    href={sub.href}
+                    onClick={() => setOpen(false)}
+                    className="block py-2 pl-3 text-lg text-beige"
+                  >
+                    {sub.label}
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`py-3 text-lg ${pathname === item.href ? "text-ocre" : "text-beige"}`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
           <button
             type="button"
             onClick={handleShop}

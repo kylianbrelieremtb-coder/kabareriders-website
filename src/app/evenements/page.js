@@ -25,7 +25,10 @@ export default async function EvenementsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-16 md:px-8">
-      <h1 className="font-title text-4xl text-marron md:text-6xl">Événements</h1>
+      <p className="font-body text-sm font-semibold uppercase tracking-[0.22em] text-ocre">
+        Nos rendez-vous
+      </p>
+      <h1 className="mt-2 font-title text-4xl text-marron md:text-6xl">Événements</h1>
       <p className="mt-4 max-w-2xl text-lg text-marron/90">
         Nos courses et compétitions VTT. Inscrivez-vous au prochain événement et
         retrouvez les résultats des éditions passées.

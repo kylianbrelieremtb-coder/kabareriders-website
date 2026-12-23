@@ -43,32 +43,30 @@ export default function Hero({ video }) {
   }
 
   return (
-    <section className="relative flex h-[92vh] min-h-[560px] w-full items-center justify-center overflow-hidden">
+    <section className="relative flex h-[92vh] min-h-[560px] w-full items-end overflow-hidden">
       {background}
 
-      {/* Voile sombre pour la lisibilite */}
-      <div className="absolute inset-0 bg-black/45" />
+      {/* Voile dégradé pour la lisibilité (plus sombre en bas) */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/25 to-black/80" />
 
-      {/* Contenu */}
-      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center text-beige">
-        <h1 className="font-title text-4xl leading-tight drop-shadow-lg sm:text-6xl md:text-7xl">
-          Kabare Riders, on construit et on fait vivre le VTT
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-beige/90 drop-shadow sm:text-xl">
-          Création de pistes, événements et shows VTT dans le Luberon
+      {/* Contenu aligné en bas à gauche */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 text-beige md:px-8 md:pb-20">
+        <p className="font-body text-sm font-semibold uppercase tracking-[0.22em] text-ocreclair drop-shadow">
+          Kabare
         </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link
-            href="/realisations"
-            className="rounded-full bg-ocre px-8 py-3 font-title text-xl text-beige shadow-lg transition-transform hover:scale-105"
-          >
-            Découvrir nos réalisations
-          </Link>
+        <h1 className="mt-3 max-w-3xl font-title text-5xl leading-[0.95] drop-shadow-lg sm:text-6xl md:text-7xl">
+          On construit et on fait vivre le VTT
+        </h1>
+        <p className="mt-5 max-w-xl text-lg text-beige/90 drop-shadow">
+          Conception et construction de pistes VTT et bike parks, événements,
+          shows et initiations.
+        </p>
+        <div className="mt-8">
           <Link
             href="/contact"
-            className="rounded-full border-2 border-beige bg-transparent px-8 py-3 font-title text-xl text-beige transition-colors hover:bg-beige hover:text-marron"
+            className="inline-block rounded-full bg-ocre px-8 py-3 font-title text-xl text-beige shadow-lg transition-transform hover:scale-105"
           >
-            Réserver un appel
+            Parler de votre projet
           </Link>
         </div>
       </div>
