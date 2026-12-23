@@ -48,7 +48,7 @@ const REALISATIONS = [
     href: "/realisations#apt",
     img: "/images/realisations/apt.jpg",
     titre: "Plan d'eau à Apt",
-    soustitre: "Dual slalom urbain",
+    soustitre: "Dual slalom",
     texte:
       "Une piste construite de zéro sur terrain plat, accessible dès 7 ans, avec un module final pour les riders confirmés.",
   },
